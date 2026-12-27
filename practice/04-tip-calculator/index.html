@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Счёт на компанию</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 360px; margin: 48px auto; padding: 0 16px; }
+  label { display: block; margin-top: 16px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; }
+  output { display: block; margin-top: 24px; font-size: 28px; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Счёт на компанию</h1>
+<label>Счёт <input id="bill" type="number" min="0" value="1000"></label>
+<label>Чаевые, % <input id="tip" type="number" min="0" value="10"></label>
+<label>Сколько человек <input id="people" type="number" min="1" value="4"></label>
+<output id="result"></output>
+<script>
+  const field = (id) => document.getElementById(id);
+
+  function perPerson(bill, tipPercent, people) {
+    const tip = bill * tipPercent / 100;
+    return bill + tip / people;
+  }
+
+  function update() {
+    const sum = perPerson(
+      Number(field('bill').value),
+      Number(field('tip').value),
+      Number(field('people').value)
+    );
+    field('result').textContent = 'С каждого: ' + sum.toFixed(2);
+  }
+
+  ['bill', 'tip', 'people'].forEach((id) => field(id).addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>

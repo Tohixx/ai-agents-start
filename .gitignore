@@ -1,0 +1,8 @@
+# личное: прогресс и результаты упражнений
+progress.md
+practice/results/*
+!practice/results/.gitkeep
+
+# секреты
+.env
+.env.*
